@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Group Activity I: Disruptive Technology in a Real Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f4f5f7; --surface-2:#eceef1; --ink:#1d1f24; --muted:#5b6470;
+  --line:#d9dce1; --maroon:#8c1d2c; --maroon-soft:#f6e9eb; --on-maroon:#ffffff;
+  --seg1:#8c1d2c; --seg2:#a8394a; --seg3:#5b6470; --seg4:#7b8591; --seg5:#b98a3e; --seg6:#9a6f2c; --seg7:#3d4651;
+  --ok:#2f6b4f;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--maroon)}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:1rem;height:56px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav .course{font-weight:700;color:var(--maroon);white-space:nowrap;font-size:.9rem}
+.nav a.l{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap;padding:.25rem 0}
+.nav a.l:hover{color:var(--ink)}
+.nav .prog{margin-left:auto;white-space:nowrap;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.nav .prog .bar{width:72px;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.nav .prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+
+/* hero */
+header.hero{padding:3.5rem 0 2.5rem;border-bottom:1px solid var(--line)}
+.kicker{color:var(--maroon);font-weight:600;font-size:.95rem;margin:0 0 .75rem}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);max-width:16ch;letter-spacing:-.01em}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:1.25rem 0 2rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.facts div{background:var(--bg);padding:1rem 1.1rem}
+.facts dt{font-size:.82rem;color:var(--muted);margin-bottom:.2rem}
+.facts dd{margin:0;font-weight:600}
+
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin-bottom:.6rem}
+section > .wrap > p.intro{color:var(--muted);max-width:62ch;margin:0 0 1.75rem}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.rule{border-left:3px solid var(--maroon);padding:.2rem 0 .2rem 1rem}
+.rule h3{font-family:"Public Sans",system-ui,sans-serif;font-size:1rem;font-weight:700;margin-bottom:.35rem}
+.rule ul{margin:0;padding-left:1.1rem;color:var(--ink)}
+.rule li{margin:.2rem 0}
+.honesty{margin-top:2rem;background:var(--maroon-soft);border-radius:10px;padding:1.25rem 1.4rem}
+.honesty strong{color:var(--maroon)}
+code,.file{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:var(--surface);padding:.1em .4em;border-radius:4px;word-break:break-all}
+
+/* issues tabs */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--maroon);border-color:var(--maroon);color:var(--on-maroon)}
+.panel{background:var(--surface);border-radius:12px;padding:1.6rem 1.6rem 1.4rem}
+.panel[hidden]{display:none}
+.panel h3{font-size:1.5rem;margin-bottom:.75rem}
+.panel .ctx{max-width:65ch}
+.panel .task{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);max-width:65ch}
+.args{display:grid;gap:.75rem;margin:1rem 0 0}
+.arg{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
+.arg b{color:var(--maroon)}
+
+/* points bar */
+.pts{margin:0 0 2rem}
+.pts .bar{display:flex;height:56px;border-radius:10px;overflow:hidden;gap:2px}
+.pts button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.95rem;transition:filter .2s,transform .2s}
+.pts button:hover,.pts button:focus-visible{filter:brightness(1.12)}
+.pts button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.pts .legend{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+
+/* components */
+.comp{border:1px solid var(--line);border-radius:12px;margin-bottom:.9rem;background:var(--bg);overflow:hidden}
+.comp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;padding:1.1rem 1.25rem}
+.comp summary::-webkit-details-marker{display:none}
+.comp .n{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.2rem;color:#fff}
+.comp .t{font-weight:700;font-size:1.05rem}
+.comp .t small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+.comp .p{font-weight:700;white-space:nowrap}
+.comp .p::after{content:"";display:inline-block;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);margin-left:.9rem;transition:transform .2s}
+.comp[open] .p::after{transform:rotate(-135deg) translateY(-1px)}
+.comp .body{padding:0 1.25rem 1.4rem 4.45rem;max-width:calc(65ch + 4.45rem)}
+.comp .body ul{padding-left:1.1rem;margin:.4rem 0}
+.comp .body li{margin:.25rem 0}
+.comp .ex{background:var(--surface);border-radius:8px;padding:.85rem 1rem;margin:.9rem 0 0;font-size:.95rem}
+.comp .ex b{display:block;font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+.comp.flash{box-shadow:0 0 0 3px var(--maroon)}
+@media (max-width:600px){.comp .body{padding-left:1.25rem}}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.9rem 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid var(--line)}
+th{background:var(--surface);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.vt{min-width:760px}
+
+/* rubric */
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:1.5rem}
+.band{border-radius:10px;padding:1rem 1.1rem;background:var(--surface)}
+.band .r{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;font-weight:600}
+.band .g{font-size:.85rem;color:var(--muted);margin-bottom:.35rem}
+.band p{margin:0;font-size:.92rem}
+.band.top{background:var(--maroon-soft)}
+.band.top .r{color:var(--maroon)}
+
+/* mistakes */
+.mist{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mist div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.5rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+.mist div:last-child{border-bottom:0}
+.mist div:nth-child(odd){background:var(--surface)}
+.mist b{font-weight:600}
+.mist span{color:var(--muted)}
+@media (max-width:600px){.mist div{grid-template-columns:1fr;gap:.25rem}}
+
+/* checklist */
+.check{display:grid;gap:.5rem;max-width:720px}
+.check label{display:flex;gap:.85rem;align-items:flex-start;padding:.75rem 1rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s}
+.check input{appearance:none;flex:none;width:1.3rem;height:1.3rem;margin:.1rem 0 0;border:2px solid var(--muted);border-radius:5px;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--ok);border-color:var(--ok)}
+.check input:checked::after{content:"";width:.35rem;height:.65rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check label:has(input:checked){background:var(--surface);border-color:transparent}
+.check label:has(input:checked) span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.check .sub{margin-left:2.15rem}
+.checkhead{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.checkhead .count{font-weight:700}
+.btn{font:inherit;font-weight:600;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--muted)}
+.done-msg{color:var(--ok);font-weight:600}
+
+/* tips & resources */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.two h3{font-size:1.3rem;margin-bottom:.6rem}
+.two ul{padding-left:1.1rem;margin:0}
+.two li{margin:.35rem 0}
+.do{display:grid;gap:.6rem;margin-top:.5rem}
+.do div{font-size:.95rem;padding:.7rem .9rem;border-radius:8px;background:var(--surface)}
+.do s{color:var(--muted)}
+
+.panel ul{margin:.6rem 0 0;padding-left:1.1rem;max-width:65ch}
+.panel li{margin:.25rem 0}
+.qs{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;gap:.5rem;max-width:760px}
+.qs li{counter-increment:q;display:grid;grid-template-columns:2rem 1fr;gap:.5rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:10px}
+.qs li::before{content:counter(q);font-family:"Newsreader",Georgia,serif;font-weight:600;color:var(--maroon);font-size:1.15rem;line-height:1.4}
+.qs a{color:var(--muted);font-size:.85rem;white-space:nowrap;margin-left:.4rem}
+footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.9rem}
+@media print{.nav,.btn{display:none}.comp .body{display:block}details>*{display:block}}
+[hidden]{display:none!important}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ex s{color:var(--muted)}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem}
+.crit-c{border:1px solid var(--line);border-top:4px solid var(--maroon);border-radius:10px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.3rem}
+.crit-c .ci{font-size:1.5rem}.crit-c b{font-size:1.05rem}.crit-c span:last-child{color:var(--muted);font-size:.93rem}
+.techs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tchip{font:inherit;font-weight:600;display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:.5rem 1rem;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.tchip:hover{transform:translateY(-1px);border-color:var(--muted)}
+.tchip[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.tq{margin-top:1.2rem}
+.tqh{font-weight:700;color:var(--maroon);margin-bottom:.6rem}
+.tqg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem}
+.tqc{background:var(--surface);border-left:4px solid var(--maroon);border-radius:0 10px 10px 0;padding:.8rem 1rem;animation:pop .35s ease both}
+.tqc ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.93rem}.tqc li{margin:.2rem 0}
+.stk{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0}
+.stk span{font-size:.88rem;font-weight:600;background:var(--maroon-soft);border-radius:999px;padding:.35rem .8rem;animation:pop .4s ease both}
+#business .ex{background:var(--surface);border-radius:8px;padding:.85rem 1rem;font-size:.95rem}
+#business .ex b{display:block;font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Assignment sections">
+  <div class="wrap">
+    <span class="course">Group Activity I</span>
+    <a class="l" href="#rules">Requirements</a>
+    <a class="l" href="#business">Business</a>
+    <a class="l" href="#tech">Technologies</a>
+    <a class="l" href="#components">Components</a>
+    <a class="l" href="#rubric">Rubric</a>
+    <a class="l" href="#checklist">Checklist</a>
+    <span class="prog" aria-live="polite"><span class="bar"><i id="navbar"></i></span><span id="navcount">0 of 0</span></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Session 2, Group Activity I</p>
+    <h1>Show how disruptive technology is reshaping a real business</h1>
+    <p class="lede">New interactive, social, and disruptive technologies are rapidly becoming standard business tools. Your team will select a medium- or large-sized business, research how these technologies are changing it, and write an analytical paper on where it is today, where it could be in five years, and how to use these technologies ethically.</p>
+    <dl class="facts">
+      <div><dt>Due</dt><dd>See Canvas</dd></div>
+      <div><dt>Points</dt><dd>100</dd></div>
+      <div><dt>Format</dt><dd>Group paper (team in Canvas)</dd></div>
+      <div><dt>Length</dt><dd>5–6 pages, plus appendix</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+<section id="rules">
+  <div class="wrap">
+    <h2>Before you start</h2>
+    <p class="intro">Submissions that miss these requirements lose points before the content is even read.</p>
+    <div class="rules">
+      <div class="rule">
+        <h3>File and submission</h3>
+        <ul>
+          <li>One Word document (.docx) per team, uploaded to the Canvas assignment link</li>
+          <li>Name it <span class="file">Group#-GroupActivity1.docx</span></li>
+          <li>Example: <span class="file">Group3-GroupActivity1.docx</span></li>
+          <li>Your team is listed in Canvas</li>
+        </ul>
+      </div>
+      <div class="rule">
+        <h3>Formatting</h3>
+        <ul>
+          <li>5–6 double-spaced pages, not counting the title page, references, or appendix</li>
+          <li>APA format: 12-point Times New Roman, 1-inch margins, page numbers</li>
+          <li>Title page with your group number, every member’s full name, campus, and date</li>
+          <li>Diagrams and charts go in the appendix and are described in the paper</li>
+        </ul>
+      </div>
+      <div class="rule">
+        <h3>Sources</h3>
+        <ul>
+          <li>Ground your analysis in Piccoli &amp; Pigni (2022), Chapter 4</li>
+          <li>Research the business using an Armacost Library electronic database, such as Business Source Complete</li>
+          <li>Add credible online sources: company reports, filings, trade press</li>
+          <li>APA in-text citations and a reference page</li>
+        </ul>
+      </div>
+    </div>
+    <div class="honesty">
+      <strong>Working as a team.</strong> This is a group assignment, and every member is responsible for the whole paper. Split the research, but write and edit together so the paper reads in one voice. If a teammate isn’t contributing, tell the instructor early, by email or during office hours, not after the due date.
+    </div>
+  </div>
+</section>
+
+<section id="business">
+  <div class="wrap">
+    <h2>Choose your business</h2>
+    <p class="intro">Choose carefully: <strong>you will use this same business for future group assignments.</strong></p>
+    <div class="crit">
+      <div class="crit-c"><span class="ci">🏢</span><b>Medium or large</b><span>A business big enough to have real technology investments and public information about them.</span></div>
+      <div class="crit-c"><span class="ci">🔎</span><b>Researchable</b><span>You can find its 2025/26 revenue, employee count, and locations in library databases or company reports.</span></div>
+      <div class="crit-c"><span class="ci">⚡</span><b>Technology in play</b><span>It is already using, or clearly should be using, interactive, social, or disruptive technologies.</span></div>
+      <div class="crit-c"><span class="ci">🔁</span><b>Room to grow</b><span>There’s a credible five-year story about how it could advance. You’ll keep building on it.</span></div>
+    </div>
+    <div class="ex" style="margin-top:1.25rem"><b>Profile to gather first</b>2025/26 revenue · number of employees · location(s) of the business · customer base · any other facts that describe its current financial state</div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="wrap">
+    <h2>Technologies to consider</h2>
+    <p class="intro">Some of the technologies you might review. Select any that apply to your business to see questions to research. Most strong papers go deep on a few rather than skimming many.</p>
+    <div class="techs" id="techs"></div>
+    <div class="tq" id="tq" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="wrap">
+    <h2>Seven graded components</h2>
+    <p class="intro">Address all seven. Select a segment to jump to that component.</p>
+
+    <div class="pts">
+      <div class="bar" id="ptsbar">
+        <button style="flex:12;background:var(--seg1)" data-go="c1" aria-label="Business profile, 12 points">12</button>
+        <button style="flex:15;background:var(--seg2)" data-go="c2" aria-label="Technology today, 15 points">15</button>
+        <button style="flex:15;background:var(--seg3)" data-go="c3" aria-label="Five years out, 15 points">15</button>
+        <button style="flex:18;background:var(--seg4)" data-go="c4" aria-label="Disruption and innovation, 18 points">18</button>
+        <button style="flex:15;background:var(--seg5)" data-go="c5" aria-label="Ethical suggestions, 15 points">15</button>
+        <button style="flex:12;background:var(--seg6)" data-go="c6" aria-label="Stakeholder diagrams, 12 points">12</button>
+        <button style="flex:13;background:var(--seg7)" data-go="c7" aria-label="Research, writing, and APA, 13 points">13</button>
+      </div>
+      <div class="legend"><span>Business profile</span><span>100 points total</span><span>Writing</span></div>
+    </div>
+
+    <details class="comp" id="c1" open>
+      <summary><span class="n" style="background:var(--seg1)">1</span><span class="t">Business profile and financial state<small>Who is this business today?</small></span><span class="p">12 pts</span></summary>
+      <div class="body">
+        <ul>
+          <li>Name the business and why your team chose it</li>
+          <li>Briefly comment on its current financial state: 2025/26 revenue, employees, location(s), and customer base</li>
+          <li>Cite where each figure came from</li>
+          <li>Keep it brief, about half a page. The analysis is the heart of the paper.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="comp" id="c2">
+      <summary><span class="n" style="background:var(--seg2)">2</span><span class="t">Where the business is today<small>Its current use of newer technologies</small></span><span class="p">15 pts</span></summary>
+      <div class="body">
+        <ul>
+          <li>Identify the interactive, social, and disruptive technologies the business uses now</li>
+          <li>Explain what each one does for the business and who uses it</li>
+          <li>Support claims with evidence from your research, not assumptions</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="comp" id="c3">
+      <summary><span class="n" style="background:var(--seg3)">3</span><span class="t">Where it could be in five years<small>How the business could advance</small></span><span class="p">15 pts</span></summary>
+      <div class="body">
+        <ul>
+          <li>Describe how the business could advance its use of these technologies five years from now</li>
+          <li>Be specific: which technology, applied to what, for whom</li>
+          <li>Ground the forecast in industry trends and what competitors are already doing</li>
+        </ul>
+        <div class="ex"><b>Vague vs. specific</b><s>“They should use more AI.”</s> → “By 2031, the retailer could use AI demand forecasting across all 1,200 stores to cut out-of-stocks, building on the pilot it ran in 2025.”</div>
+      </div>
+    </details>
+
+    <details class="comp" id="c4">
+      <summary><span class="n" style="background:var(--seg4)">4</span><span class="t">Disruption and innovation<small>Apply Chapter 4</small></span><span class="p">18 pts</span></summary>
+      <div class="body">
+        <ul>
+          <li>Describe the disruption and/or innovation these technologies create for the business and its industry</li>
+          <li>Use Chapter 4’s concepts and vocabulary by name, and cite Piccoli &amp; Pigni (2022)</li>
+          <li>Distinguish between technology that improves what the business already does and technology that changes the rules of its industry</li>
+          <li>Note both the opportunities and the threats</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="comp" id="c5">
+      <summary><span class="n" style="background:var(--seg5)">5</span><span class="t">Ethical suggestions<small>Screening, editing, and validation</small></span><span class="p">15 pts</span></summary>
+      <div class="body">
+        <p style="margin-top:0">Offer ethical suggestions for future techniques that ensure better use of these technologies:</p>
+        <ul>
+          <li><strong>Screening:</strong> what data, content, or uses should be checked or filtered before they reach the system or the public</li>
+          <li><strong>Editing:</strong> how outputs should be reviewed and corrected by people before they’re acted on</li>
+          <li><strong>Validation:</strong> how the business confirms the technology is accurate, fair, and working as intended over time</li>
+        </ul>
+        <div class="ex"><b>Example</b>Before an AI hiring tool screens applicants, validate it against a sample of past decisions to check for bias by gender, age, or race, and require a recruiter to review every rejection before it is sent.</div>
+      </div>
+    </details>
+
+    <details class="comp" id="c6">
+      <summary><span class="n" style="background:var(--seg6)">6</span><span class="t">Stakeholder diagrams and charts<small>In the appendix, described in the paper</small></span><span class="p">12 pts</span></summary>
+      <div class="body">
+        <ul>
+          <li>Include diagrams or charts in the appendix showing how these technologies impact all stakeholders</li>
+          <li>Describe each one within the paper (for example, “As Appendix A shows…”)</li>
+          <li>Cover every stakeholder group, not only customers</li>
+        </ul>
+        <div class="stk" id="stk" aria-label="Stakeholder groups to consider"></div>
+        <div class="ex"><b>Diagram ideas</b>A stakeholder map with arrows showing who gains and who is at risk · a before-and-after process flow · a table of each technology against each stakeholder group · a timeline of the five-year roadmap</div>
+      </div>
+    </details>
+
+    <details class="comp" id="c7">
+      <summary><span class="n" style="background:var(--seg7)">7</span><span class="t">Research, writing, and APA<small>Credible, organized, cited</small></span><span class="p">13 pts</span></summary>
+      <div class="body">
+        <ul>
+          <li>Research from an Armacost Library electronic database (such as Business Source Complete) plus online sources</li>
+          <li>Organized paper with headings, an introduction, and a conclusion; reads in one voice</li>
+          <li>5–6 pages; APA formatting, in-text citations, and a reference page</li>
+          <li>Proofread as a team</li>
+        </ul>
+        <div class="ex"><b>Reference format</b>Piccoli, G., &amp; Pigni, F. (2022). <i>Information systems for managers: With cases</i> (Edition 5.0). Prospect Press.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="rubric">
+  <div class="wrap">
+    <h2>How it’s graded</h2>
+    <p class="intro">Each component is scored against the criteria below. All team members receive the same grade unless the instructor adjusts it for documented non-participation.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Component</th><th>Points</th><th>What earns full credit</th></tr></thead>
+        <tbody>
+          <tr><td>1. Business profile</td><td>12</td><td>Medium or large business clearly identified; 2025/26 revenue, employees, locations, and customer base reported and cited</td></tr>
+          <tr><td>2. Technology today</td><td>15</td><td>Current interactive, social, and disruptive technologies identified, explained, and supported with evidence</td></tr>
+          <tr><td>3. Five years out</td><td>15</td><td>Specific, realistic five-year advances grounded in trends and competitor activity</td></tr>
+          <tr><td>4. Disruption and innovation</td><td>18</td><td>Disruption and/or innovation explained using Chapter 4 concepts by name, with opportunities and threats</td></tr>
+          <tr><td>5. Ethical suggestions</td><td>15</td><td>Concrete screening, editing, and validation techniques tied to the technologies discussed</td></tr>
+          <tr><td>6. Stakeholder diagrams</td><td>12</td><td>Clear diagrams or charts in the appendix covering all stakeholders, each described in the paper</td></tr>
+          <tr><td>7. Research, writing, and APA</td><td>13</td><td>Library database and online research; organized, unified writing; 5–6 pages; correct APA</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bands">
+      <div class="band top"><div class="r">90–100</div><div class="g">Outstanding</div><p>Insightful, well-researched analysis with specific evidence and strong use of Chapter 4.</p></div>
+      <div class="band"><div class="r">80–89</div><div class="g">Excellent</div><p>All components addressed well, with minor gaps in depth, evidence, or diagrams.</p></div>
+      <div class="band"><div class="r">70–79</div><div class="g">Good</div><p>Most components addressed, but some sections are general or lightly supported.</p></div>
+      <div class="band"><div class="r">Below 70</div><div class="g">Needs work</div><p>Missing components, little research, or diagrams that aren’t explained.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mistakes">
+  <div class="wrap">
+    <h2>Common mistakes</h2>
+    <p class="intro">Avoid these and you’ve protected most of your points.</p>
+    <div class="mist">
+      <div><b>A company history instead of a profile</b><span>Keep the profile to the current financial state. Spend the pages on analysis.</span></div>
+      <div><b>Outdated numbers</b><span>Use 2025/26 figures and cite where they came from.</span></div>
+      <div><b>A list of technologies</b><span>Explain what each technology does for this business and its stakeholders.</span></div>
+      <div><b>Chapter 4 mentioned, not applied</b><span>Use the chapter’s concepts by name to explain the disruption.</span></div>
+      <div><b>Generic ethics</b><span>“Use AI responsibly” earns little. Name the screening, editing, or validation step and who does it.</span></div>
+      <div><b>Orphan diagrams</b><span>Every appendix figure needs to be referenced and explained in the paper.</span></div>
+      <div><b>Only customers as stakeholders</b><span>Employees, shareholders, suppliers, communities, and regulators are affected too.</span></div>
+      <div><b>Four papers stapled together</b><span>Edit as a team so the paper reads in one voice.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="wrap">
+    <h2>Submission checklist</h2>
+    <p class="intro">Check items off as you go. Your progress is saved in this browser.</p>
+    <div class="checkhead">
+      <span class="count" id="count">0 of 0 complete</span>
+      <button class="btn" id="reset" type="button">Clear checklist</button>
+      <span class="done-msg" id="done" hidden>Ready to upload to Canvas.</span>
+    </div>
+    <div class="check" id="checks">
+      <label><input type="checkbox" data-k="file"><span>One Word document per team, named <span class="file">Group#-GroupActivity1.docx</span></span></label>
+      <label><input type="checkbox" data-k="title"><span>Title page with group number, all members’ names, campus, and date</span></label>
+      <label class="sub"><input type="checkbox" data-k="c1"><span>1. Business profile with 2025/26 revenue, employees, locations, and customer base</span></label>
+      <label class="sub"><input type="checkbox" data-k="c2"><span>2. Current use of newer technologies</span></label>
+      <label class="sub"><input type="checkbox" data-k="c3"><span>3. How the business could advance in five years</span></label>
+      <label class="sub"><input type="checkbox" data-k="c4"><span>4. Disruption and/or innovation, using Chapter 4</span></label>
+      <label class="sub"><input type="checkbox" data-k="c5"><span>5. Ethical screening, editing, and validation suggestions</span></label>
+      <label class="sub"><input type="checkbox" data-k="c6"><span>6. Stakeholder diagrams in the appendix, described in the paper</span></label>
+      <label><input type="checkbox" data-k="db"><span>Research from an Armacost Library database plus online sources</span></label>
+      <label><input type="checkbox" data-k="len"><span>5–6 double-spaced pages, plus title page, references, and appendix</span></label>
+      <label><input type="checkbox" data-k="apa"><span>APA format, in-text citations, and reference page</span></label>
+      <label><input type="checkbox" data-k="voice"><span>Edited as a team so it reads in one voice</span></label>
+      <label><input type="checkbox" data-k="up"><span>Uploaded to Canvas by one team member before the due date</span></label>
+    </div>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="wrap">
+    <h2>Tips and resources</h2>
+    <div class="two">
+      <div>
+        <h3>Divide and conquer, then unify</h3>
+        <ul>
+          <li>Meet early to agree on the business. You’ll live with it all term.</li>
+          <li>Assign research areas: profile, current technology, five-year outlook, ethics, diagrams.</li>
+          <li>Set an internal deadline a few days early for a full-team edit.</li>
+          <li>Have one person do a final pass for voice, APA, and formatting.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Readings and research</h3>
+        <ul>
+          <li>Piccoli &amp; Pigni (2022), Chapter 4</li>
+          <li>Business Source Complete and other Armacost Library databases: company profiles, industry reports, and news</li>
+          <li>Company annual reports, investor relations pages, and SEC filings for revenue and employee figures</li>
+          <li><a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html" target="_blank" rel="noopener">Purdue OWL APA general format guide</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">University of Redlands School of Business and Society. Group Activity I, Session 2, Professor Murray. Questions: <a href="mailto:cheyne_murray@redlands.edu">cheyne_murray@redlands.edu</a></div>
+</footer>
+
+<script>
+(function(){
+  // technologies
+  const T=[
+    ['⌚','Wearable technology','What data do the wearables collect, and who owns it?','Do they serve employees (safety, productivity), customers, or both?'],
+    ['🤖','Robots and bots','Which tasks are automated today, physical or digital?','What happens to the jobs and skills around those tasks?'],
+    ['🚁','Interactive drones','Where could drones replace or speed up existing work: delivery, inspection, mapping?','What safety, privacy, and regulatory limits apply?'],
+    ['💬','Social media networks','How does the business use social media: marketing, service, recruiting, listening?','How does it handle misinformation or a viral complaint?'],
+    ['⛏️','Data mining and platforms','What customer or operational data does it mine, and what decisions does that drive?','Does it run, or depend on, a digital platform?'],
+    ['🤝','Collaboration tools','How do employees, partners, or customers collaborate digitally?','Did hybrid work change which tools it uses?'],
+    ['🥽','Virtual reality (VR)','Is VR used for training, design, or customer experiences?','What would it take to scale beyond a pilot?'],
+    ['📱','Augmented reality (AR)','Could AR help customers try products, or help workers on the job?','Where are competitors already using it?'],
+    ['🧠','Artificial intelligence (AI)','Where is AI already embedded: service, forecasting, pricing, hiring?','What could go wrong, and who checks its outputs?'],
+    ['🗺️','Geospatial web and analytics','How does location data shape site selection, logistics, or marketing?','What location data about customers does it collect?']
+  ];
+  const techs=document.getElementById('techs'),tq=document.getElementById('tq');
+  let sel={};try{sel=JSON.parse(localStorage.getItem('ga1-techs')||'{}')||{};}catch(e){}
+  T.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='tchip';b.innerHTML='<span>'+t[0]+'</span>'+t[1];
+    b.addEventListener('click',()=>{sel[i]=!sel[i];if(!sel[i])delete sel[i];try{localStorage.setItem('ga1-techs',JSON.stringify(sel));}catch(e){}paintT();});techs.appendChild(b);});
+  function paintT(){[...techs.children].forEach((b,i)=>b.setAttribute('aria-pressed',!!sel[i]));
+    const k=Object.keys(sel).map(Number);
+    tq.innerHTML=k.length?'<div class="tqh">Questions to research · '+k.length+' selected</div><div class="tqg">'+k.map(i=>'<div class="tqc"><b>'+T[i][0]+' '+T[i][1]+'</b><ul><li>'+T[i][2]+'</li><li>'+T[i][3]+'</li></ul></div>').join('')+'</div>':'';}
+  paintT();
+
+  // stakeholders
+  const SH=[['👥','Customers'],['🧑‍💼','Employees'],['📈','Shareholders and owners'],['🚚','Suppliers and partners'],['🏘️','Communities'],['⚖️','Regulators']];
+  document.getElementById('stk').innerHTML=SH.map((s,i)=>'<span style="animation-delay:'+(i*.06)+'s">'+s[0]+' '+s[1]+'</span>').join('');
+
+  // points bar
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+    const d=document.getElementById(b.dataset.go);d.open=true;d.scrollIntoView({block:'start'});
+    d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),1200);}));
+
+  // checklist
+  const KEY='group-activity-1-checklist';
+  const boxes=[...document.querySelectorAll('#checks input')];
+  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  boxes.forEach(b=>{b.checked=!!saved[b.dataset.k];});
+  function update(){const n=boxes.filter(b=>b.checked).length,t=boxes.length;
+    document.getElementById('count').textContent=n+' of '+t+' complete';
+    document.getElementById('navcount').textContent=n+' of '+t;
+    document.getElementById('navbar').style.width=(n/t*100)+'%';
+    document.getElementById('done').hidden=n!==t;
+    const s={};boxes.forEach(b=>{if(b.checked)s[b.dataset.k]=1;});try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  boxes.forEach(b=>b.addEventListener('change',update));
+  document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);update();});
+  update();
+})();
+</script>
+</body>
+</html>
